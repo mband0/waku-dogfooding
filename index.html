@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Waku Dogfooding - Refactored</title>
+    <link rel="apple-touch-icon" href="<%= htmlWebpackPlugin.options.publicPath %>favicon.png" />
+    <link rel="manifest" href="<%= htmlWebpackPlugin.options.publicPath %>manifest.json" />
+    <link rel="icon" href="<%= htmlWebpackPlugin.options.publicPath %>favicon.ico" />
+    <link rel="stylesheet" href="<%= htmlWebpackPlugin.options.publicPath %>style.css" />
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Waku Message Center</h1>
+            <div class="connection-status">
+                <span>Your Peer ID: <span id="peerIdDisplay">Connecting...</span></span>
+                <br>
+                <span>Topic: <span id="topicDisplay">Loading...</span></span>
+            </div>
+        </header>
+
+        <main>
+            <section class="message-stats">
+                <h2>Message Statistics</h2>
+                <div class="stats-counters">
+                    <div>
+                        <span class="counter-value" id="sentByMeCount">0</span>
+                        <span class="counter-label">Sent by Me</span>
+                    </div>
+                    <div>
+                        <span class="counter-value" id="receivedMineCount">0</span>
+                        <span class="counter-label">Received (Mine)</span>
+                    </div>
+                    <div>
+                        <span class="counter-value" id="receivedOthersCount">0</span>
+                        <span class="counter-label">Received (Others)</span>
+                    </div>
+                    <div>
+                        <span class="counter-value" id="failedToSendCount">0</span>
+                        <span class="counter-label">Failed to Send</span>
+                    </div>
+                </div>
+                <div class="loading-status">
+                    <span id="historicalLoadingStatus" class="loading-indicator">Loading historical messages...</span>
+                </div>
+            </section>
+
+            <section class="peer-info">
+                <h2>Connected Peers</h2>
+                <div class="peer-stats">
+                    <div>
+                        <span class="counter-value" id="connectionCount">0</span>
+                        <span class="counter-label">Total Connections</span>
+                    </div>
+                </div>
+                <button id="refreshPeersButton" class="btn btn-secondary">Refresh Peer List</button>
+                <div id="peerList" class="peer-list">
+                    <p class="no-peers">No peers connected</p>
+                </div>
+            </section>
+
+            <section class="message-controls">
+                <h2>Controls</h2>
+                <div class="message-input-container">
+                    <input type="text" id="messageInput" placeholder="Enter custom message content..." />
+                </div>
+                <button id="sendMessageButton" class="btn btn-primary">Send Message</button>
+                <button id="toggleContinuousSendButton" class="btn btn-success">Start Continuous Sending</button>
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search messages by content..." />
+                    <button id="searchButton" class="btn">Search</button>
+                </div>
+            </section>
+
+            <section class="message-display">
+                <h2>Message Log</h2>
+                <div id="messageList" class="message-list">
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Waku Dogfooding App - Modern UI</p>
+        </footer>
+    </div>
+</body>
+</html>
